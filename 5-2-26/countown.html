@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Countdown</title>
+  </head>
+  <body>
+    <div>
+      <label>Enter the Number</label>
+      <input type="number" id="num" placeholder="Enter seconds" />
+      <button type="button" id="btn">Start</button>
+    </div>
+
+    <h2 id="output"></h2>
+
+    <script>
+      const btn = document.getElementById("btn");
+      const output = document.getElementById("output");
+      let timer;
+
+
+      
+      btn.addEventListener("click", () => {
+        let count =(document.getElementById("num").value);
+
+        if (count <= 0) {
+          output.innerText = "Please enter a number";
+          return;
+        }
+        clearInterval(timer);
+        output.innerText = count;
+        timer = setInterval(() => {
+          count--;
+
+          if (count === 0) {
+            clearInterval(timer);
+            output.innerText = "Time Over";
+          } else {
+            output.innerText = count;
+          }
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

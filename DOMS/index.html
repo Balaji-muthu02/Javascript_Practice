@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doms</title>
+</head>
+<body>
+    
+    <h1 id = 'hero'>Hello World</h1>
+    <button>Click to change Name</button>
+    <button>Click to new name</button>
+
+
+    <script>
+        const h1 = document.getElementById('hero')
+        const btn = document.querySelectorAll('button')
+        const btn1 = btn[0] 
+        const btn2 = btn[1]
+
+
+        btn1.addEventListener("click",()=>{
+            h1.textContent = 'Hello Balaji'
+            h1.style.color = 'red'
+        })
+
+        btn2.addEventListener("click",()=>{
+            h1.textContent = 'Hello world'
+            h1.style.color = 'blue'
+        })
+    </script>
+</body>
+</html>

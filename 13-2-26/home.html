@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home Page</title>
+</head>
+<body>
+
+<h2>Welcome Home </h2>
+<button id="logoutBtn">Logout</button>
+
+<script>
+
+const logoutBtn = document.getElementById("logoutBtn");
+
+ if(localStorage.getItem("isLoggedIn") !== "true"){
+    window.location.href = "login.html";
+}
+
+logoutBtn.addEventListener("click", () => {
+
+    localStorage.removeItem("isLoggedIn");
+
+    window.location.href = "login-page.html";
+});
+
+</script>
+
+</body>
+</html>

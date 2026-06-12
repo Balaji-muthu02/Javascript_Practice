@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Dashboard</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f0f0f0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 { margin-bottom: 40px; }
+
+    .card-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 150px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .number { font-size: 30px; margin-bottom: 5px; color: #333; }
+    .label { font-size: 16px; color: #666; }
+    .bar { height: 15px; border-radius: 10px; margin-top: 10px; background: #ddd; }
+    .fill { height: 100%; border-radius: 10px; color: white; font-size: 12px; line-height: 15px; text-align: right; padding-right: 5px; }
+    .green { background: green; }
+    .orange { background: orange; }
+    .blue { background: blue; }
+  </style>
+</head>
+<body>
+
+<h1>Live Dashboard</h1>
+
+<div class="card-container">
+
+  <div class="card">
+    <div class="number" id="revenueNum">$9000</div>
+    <div class="label">Revenue</div>
+    <div class="bar"><div class="fill green" id="revenueBar">75%</div></div>
+  </div>
+
+  <div class="card">
+    <div class="number" id="userNum">120</div>
+    <div class="label">New Users</div>
+    <div class="bar"><div class="fill orange" id="userBar">60%</div></div>
+  </div>
+
+  <div class="card">
+    <div class="number" id="farmerNum">50</div>
+    <div class="label">Farmers</div>
+    <div class="bar"><div class="fill blue" id="farmerBar">90%</div></div>
+  </div>
+
+</div>
+
+<script>
+  function getRandomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function updateDashboard() {
+    // Generate new dummy values
+    const revenue = getRandomInt(5000, 12000);
+    const users = getRandomInt(50, 200);
+    const farmers = getRandomInt(30, 100);
+
+    // Update numbers
+    document.getElementById('revenueNum').innerText = '$' + revenue;
+    document.getElementById('userNum').innerText = users;
+    document.getElementById('farmerNum').innerText = farmers;
+
+    // Update progress bars (as % of some max)
+    document.getElementById('revenueBar').style.width = Math.min((revenue/12000)*100, 100) + '%';
+    document.getElementById('revenueBar').innerText = Math.min((revenue/12000)*100, 100).toFixed(0) + '%';
+
+    document.getElementById('userBar').style.width = Math.min((users/200)*100, 100) + '%';
+    document.getElementById('userBar').innerText = Math.min((users/200)*100, 100).toFixed(0) + '%';
+
+    document.getElementById('farmerBar').style.width = Math.min((farmers/100)*100, 100) + '%';
+    document.getElementById('farmerBar').innerText = Math.min((farmers/100)*100, 100).toFixed(0) + '%';
+  }
+
+  // Update every 2 seconds
+  setInterval(updateDashboard, 2000);
+</script>
+
+</body>
+</html>

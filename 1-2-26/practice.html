@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="form">
+        <label for="name">nmae</label>
+        <input type="text" id="name" placeholder="enter your name" required>
+        <label for="age">age</label>
+        <input type="text" id="age" placeholder="ente you age" required>
+        <button type="submit">Add details</button>
+        <button id="remove" type="button">Remove</button>
+    </form>
+    <table border="1">
+        <thead>
+            <tr> 
+            <th>Name</th>
+            <th>Age</th>
+            </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+        
+    </table>
+</body>
+<script>
+    const form=document.getElementById("form")
+    const dbody=document.getElementById("tbody")
+    const del=document.getElementById("remove")
+    form.addEventListener("submit",function(e){
+        e.preventDefault();
+        const name=document.getElementById("name").value
+        const age=document.getElementById("age").value
+        const row=document.createElement("tr")
+        row.innerHTML=`<td>${name}</td>
+        <td>${age}</td>`
+        dbody.appendChild(row)
+        form.reset()
+    
+    })
+     del.addEventListener("click",function(){
+        if(dbody.lastElementChild){
+            dbody.removeChild(dbody.lastElementChild)
+
+        }
+        else{
+            alert("no row extra")
+        }
+    })
+
+</script>
+</html>
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<form id="forms">
+    <label>Name</label>
+    <input type="text" required id="name">
+
+    <label>Age</label>
+    <input type="text" id="age">
+
+    <button type="submit">Add</button>
+    <button type="button" id="reset">Remove</button>
+</form>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+        </tr>
+    </thead>
+    <tbody id="submit"></tbody>
+</table>
+
+<script>
+const details = document.getElementById("forms");
+const tbodey = document.getElementById("submit");
+const del = document.getElementById("reset");
+
+
+details.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+
+    const row = document.createElement("tr");
+    row.innerHTML = `<td>${name}</td><td>${age}</td>`;
+
+    tbodey.appendChild(row);
+    details.reset();
+});
+
+
+del.addEventListener("click", function(){
+    if (tbodey.lastElementChild) {
+        tbodey.removeChild(tbodey.lastElementChild);
+    } else {
+        alert("No details left");
+    }
+});
+</script>
+
+</body>
+</html> -->

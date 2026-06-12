@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Table</title>
+</head>
+<body>
+
+<form id="form">
+  <label>Name</label>
+  <input type="text" id="name" required>
+
+  <label>Age</label>
+  <input type="text" id="age" required>
+
+  <label>Skill</label>
+  <input type="text" id="skill" required>
+
+  <button type="submit">Add</button>
+</form>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Skill</th>
+    </tr>
+  </thead>
+  <tbody id="td"></tbody>
+</table>
+
+<script>
+document.getElementById("form").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const age = document.getElementById("age").value;
+  const skill = document.getElementById("skill").value;
+
+  const td = document.getElementById("td");
+  const row = td.insertRow();
+
+  row.insertCell(0).textContent = name;
+  row.insertCell(1).textContent = age;
+  row.insertCell(2).textContent = skill;
+
+  this.reset(); 
+});
+</script>
+
+</body>
+</html>

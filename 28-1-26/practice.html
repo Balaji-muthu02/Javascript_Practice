@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body><div id ="container">
+    <button id="btn1">Click me</button>
+    <button id="btn2"></button>
+    </div>
+</body>
+<script>
+    const con=document.getElementById("container")
+    const box=document.getElementById("btn1")
+    box.addEventListener("click",()=>{
+        const newbox=document.createElement("div")
+        newbox.textContent="Hello Balaji"
+        newbox.style.border="2px solid black"
+        newbox.style.width="100px"
+        newbox.style.height="50px"
+        newbox.style.padding="20px"
+        newbox.style.color="red"
+        newbox.style.background="yellow"
+        container.appendChild(newbox)
+        
+    })
+
+</script>
+</html>

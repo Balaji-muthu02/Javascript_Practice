@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="">
+    <input type="text" placeholder="enter your name" >
+    <p></p>
+    <button>Click Me</button>
+    </form>
+
+    <script>
+        const input = document.querySelector('input');
+        const btn = document.querySelector('button');
+        
+        
+        btn.addEventListener('click',(e)=>{
+            e.preventDefault();
+            const para = document.querySelector('p')
+            if (input.value == ""){
+                para.textContent = 'Name is required'
+                para.style.color = 'red'
+
+            }
+        })
+
+
+
+    </script>
+
+</body>
+</html>

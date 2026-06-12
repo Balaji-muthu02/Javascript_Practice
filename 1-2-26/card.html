@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>One by One Product</title>
+    <style>
+        .container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .card {
+            border: 1px solid #ccc;
+            width: 200px;
+            padding: 10px;
+            text-align: center;
+        }
+        img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+<button id="addBtn">Add Product</button>
+
+<div id="root" class="container"></div>
+
+<script>
+const products = [
+    {
+        name: "Mobile",
+        price: 15000,
+        img: "https://via.placeholder.com/200?text=Mobile"
+    },
+    {
+        name: "Laptop",
+        price: 55000,
+        img: "https://via.placeholder.com/200?text=Laptop"
+    },
+    {
+        name: "Headset",
+        price: 2000,
+        img: "https://via.placeholder.com200?text=Headset"
+    }
+];
+
+const root = document.getElementById("root");
+const addBtn = document.getElementById("addBtn");
+
+let index = 0; 
+
+addBtn.addEventListener("click", () => {
+
+    if (index >= products.length) {
+        alert("All products added");
+        return;
+    }
+
+    const product = products[index];
+
+    const card = document.createElement("div");
+    card.classList.add("card");
+
+    card.innerHTML = `
+        <img src="${product.img}">
+        <h3>${product.name}</h3>
+        <p>₹ ${product.price}</p>
+        <button class="removeBtn">Remove</button>
+    `;
+
+    card.querySelector(".removeBtn").addEventListener("click", () => {
+        card.remove();
+    });
+
+    root.appendChild(card);
+
+    index++; 
+});
+</script>
+
+</body>
+</html>

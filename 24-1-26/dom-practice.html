@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="new"></div>
+    <!-- <button id="old">clike me</button> -->
+    <p></p>
+    <button id="movements">1</button>
+</body>
+<script>
+    // const id=document.getElementById("new")
+    // id.textContent="hii everyone"
+    // id.innerHTML="<h1>welcome</h1>"
+    // id.style.color="red"
+    
+
+    // const btn=document.getElementById("old")
+    // btn.addEventListener("click",()=>{
+    //     btn.textContent="eppiti irukinga"
+    //     btn.style.color="blue"
+    //     btn.style.background="yellow"
+    // })
+
+    // const old=document.getElementsByTagName("p")[0]
+    // old.textContent="this is a head tag"
+    // old.style.color="red"
+
+
+    
+    const key=document.getElementById("movements")
+    document.addEventListener("keydown",(e)=>{
+        switch(e.key){
+            case 'ArrowUp':
+                key.textContent=Number(key.textContent)+1
+                break
+            case 'ArrowDown':
+                key.textContent=Number(key.textContent)-1;
+                break
+        }
+    })
+
+</script>
+</html>

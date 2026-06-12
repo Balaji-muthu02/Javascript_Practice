@@ -1,0 +1,79 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>InstaFeed</title>
+   
+  <style>
+     
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #f2f2f2;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+ 
+.container {
+  width: 420px;
+  margin-top: 20px;
+}
+ 
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+ 
+.card-header {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+}
+.card-header img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+.card-header strong {
+  font-size: 14px;
+}
+ 
+.card-image img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+ 
+.card-content {
+  padding: 12px;
+}
+.likes {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.card-content p {
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+.card-content small {
+  color: gray;
+  font-size: 12px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="feed"></div>
+  </div>
+  <script src="insta.js"></script>
+</body>
+</html>

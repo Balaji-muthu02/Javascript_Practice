@@ -1,0 +1,63 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <style>
+            .name{
+                color: orange;
+                background-color: rgb(23, 19, 19);
+
+            }
+            .card{
+                height: 300px;
+                width: 300px;
+                border: 2px solid black;
+                background-color: aqua;
+            }
+        </style>
+    </head>
+    <body>
+        <div></div>
+    
+
+        <script>
+            const data = [
+                {name:'mobile' ,price:'10000',},
+                {name:'laptop' ,price:'10000',},
+                {name:'mobile' ,price:'10000',},
+                {name:'mobile' ,price:'10000',},
+                {name:'mobile' ,price:'10000',},
+                {name:'mobile' ,price:'10000',},
+                {name:'mobile' ,price:'10000',},
+                {name:'mobile' ,price:'10000',}
+            ]
+            const div = document.querySelector('div')
+
+            const vue = document.createElement('h1')
+            vue.innerHTML = 'Welcome'
+
+            const card = document.createElement('div')
+            data.map((el,i)=>{
+                card.attributes(keys = i)
+
+                card.innerHTML = `<p class = "name">${el.name}</p>
+                <p class = "name">${el.price}</p>
+                
+                `
+            })
+            card.classList.add('card')
+            div.appendChild(card)
+
+            div.appendChild(h1)
+
+    
+
+
+
+
+
+        </script>
+    </body>
+    </html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #container{
+        
+        margin: auto;
+        width: 900px;
+        height: 2000px;
+         
+    }
+    .card{
+        width: 300px;
+        height: 450px;
+        border: 2px solid;
+        gap: 10px;
+         
+
+
+    }
+    .card img{
+        object-fit: cover;
+        width: 300px;
+        height: 300px;
+        
+    }
+</style>
+<body>
+    <div id="container"></div>
+     
+</body>
+<script>
+    posts=[
+    {
+      id: 1,
+      username: "codeacademy_official",
+      profilePic: "https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png",
+      image: "https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png",
+      likes: 1245,
+      comments: 89,
+      description: "Build Product Cards using Fetch API 🔥 #javascript #webdev",
+      timestamp: "2 hours ago"
+    },
+    {
+      id: 2,
+      username: "frontend_master",
+      profilePic: "https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png",
+      image: "https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png",
+      likes: 980,
+      comments: 45,
+      description: "Understanding async/await made simple 🚀",
+      timestamp: "5 hours ago"
+    }
+  ]
+  const main=document.getElementById("container")
+  
+  posts.map((p)=>{
+      const card=document.createElement("div")
+      card.classList.add("card")
+     card.innerHTML=`<div>${p.username}</div>
+    <img src="${p.profilePic}" alt="p.username">
+    <img src="${p.images}" alt="p.username">
+    <div>${p.likes}</div>
+    <div>${p.comments}</div>
+    <div>${p.description}</div>
+    <div>${p.timestamp}</div>`
+    main.appendChild(card)
+
+  })
+
+
+
+
+</script>
+</html>

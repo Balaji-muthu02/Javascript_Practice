@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick={create()}>Click Me</button>
+    <button onclick={create()}>click</button>
+
+    <script>
+
+
+
+
+        const create = ()=>{
+            addEventListener('click',()=>{
+
+                const div = document.createElement('div')
+                div.innerHTML = `<h1>Hello Balaji</h1>`
+                document.body.appendChild(div)
+            }
+
+            )
+
+        }
+    </script>
+</body>
+</html>

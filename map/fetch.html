@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .card{
+            border: 2px solid black;
+            height: 400px;
+            width: 300px;
+            background-color: gray;
+            transition: 1.2s;
+
+        }
+
+        .card:hover{
+            transform: rotate(360deg);
+        }
+        #root{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="root"></div>
+
+
+
+
+    <script>
+        fetch('https://dummyjson.com/products')
+        .then (res => res.json())
+        .then(console.log)
+        .then(data =>{
+            data.products.map((product,index)=>{
+                const div = document.getElementById('root')
+                div.innerHTML += `
+                    <div class="card">
+                    <h1>${product.title}</h1>
+                    <h4>${product.price}</h4>
+
+    </div>
+                `
+            })
+
+        })
+        .catch(()=>{
+
+            const div = document.getElementById('root')
+            div.innerHTML = "data is not fetching"
+        }
+
+    )
+    </script>
+</body>
+</html>

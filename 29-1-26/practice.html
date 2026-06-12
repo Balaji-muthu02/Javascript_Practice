@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+</head>
+<style>
+    .box{
+        width: 300px;
+        height: 300px;
+        border: 2px solid black;
+        /* gap: 10px;
+        display: flex;
+        flex-direction: row;  */
+        
+
+    }
+</style>
+<body>
+
+<div id="main"></div>
+
+<script>
+const Products = [
+  {
+    img: "https://wallpapers.com/images/featured/vegetables-png-z3p1unv7wv203wl1.jpg",
+    name: "Carrot",
+    price: "20"
+  },
+  {
+    img: "https://www.adda247.com/jobs/wp-content/uploads/sites/2/2022/09/28154815/onion.png",
+    name: "Onion",
+    price: "30"
+  }
+];
+
+const card = document.getElementById("main");
+
+Products.map((product,index) => {
+  card.innerHTML += `
+    <div class="box">
+      <img src="${product.img}" width="300" height="200">
+      <h1>${product.name}</h1>
+      <h4>₹${product.price}</h4>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>

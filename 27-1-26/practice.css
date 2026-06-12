@@ -1,0 +1,25 @@
+/* #form{
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    border: 2px solid black;
+    width: 400px;
+    height: 250px;
+    gap: 10px;
+    padding: 30px;
+    
+    position: relative;
+    
+
+}
+.btn{
+    width: 100px;
+    padding: 10px;
+  
+    position: relative;
+    left: 150px;
+}
+input{
+    padding: 10px;
+}
+ */

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>.container {
+  display: flex;
+  gap: 20px;
+}
+
+.card {
+  width: 200px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  padding: 10px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+</style>
+</head>
+<body>
+
+
+
+
+    <div id="cardContainer" class="container"></div>
+    <div></div>
+
+
+
+
+
+
+<script>
+    let products = [
+  { name: "Laptop", price: 50000, img: "https://via.placeholder.com/150" },
+  { name: "Mobile", price: 20000, img: "https://via.placeholder.com/150" },
+  { name: "Mobile", price: 20000, img: "https://via.placeholder.com/150" },
+  { name: "Mobile", price: 20000, img: "https://via.placeholder.com/150" },
+  { name: "Mobile", price: 20000, img: "https://via.placeholder.com/150" },
+  // { name: "Mobile", price: 20000, img: "https://via.placeholder.com/150" },
+  // { name: "Mobile", price: 20000, img: "https://via.placeholder.com/150" },
+  // { name: "Mobile", price: 20000, img: "https://via.placeholder.com/150" },
+  // { name: "Mobile", price: 20000, img: "https://via.placeholder.com/150" },
+  // { name: "Mobile", price: 20000, img: "https://via.placeholder.com/150" },
+  // { name: "Mobile", price: 20000, img: "https://via.placeholder.com/150" },
+  // { name: "Mobile", price: 20000, img: "https://via.placeholder.com/150" },
+  // { name: "Mobile", price: 20000, img: "https://via.placeholder.com/150" },
+  // { name: "Mobile", price: 20000, img: "https://via.placeholder.com/150" },
+  // { name: "Headset", price: 2000, img: "https://via.placeholder.com/150" }
+];
+
+    let container = document.getElementById("cardContainer");
+
+container.innerHTML = products.map((item) => {
+  return `
+    <div class="card">
+        <h1 style = "color:red;">Hello Balaji</h1>
+      <img src="${item.img}">
+      <h3>${item.name}</h3>
+      <p>₹${item.price}</p>
+      <button>Buy Now</button>
+    </div>
+  `;
+}).join("");
+
+</script>
+</body>
+</html>
